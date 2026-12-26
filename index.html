@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f5ef">
+  <meta name="description" content="Личная страница Temur Djumonyazov и его проектов.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23286c50'/%3E%3Crect x='14' y='9' width='36' height='46' rx='5' fill='%23fff'/%3E%3Crect x='20' y='15' width='24' height='9' rx='2' fill='%23e3eee6'/%3E%3Cpath d='M22 32h4m6 0h4m6 0h0M22 40h4m6 0h4m6 0h4m-20 8h4m6 0h4m6 0h4' stroke='%23286c50' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Temur Djumonyazov — личный сайт</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f3f5ef;
+      --surface: #ffffff;
+      --text: #1d2921;
+      --muted: #657268;
+      --accent: #286c50;
+      --accent-light: #e3eee6;
+      --line: #e1e7df;
+      --shadow: 0 18px 50px rgba(32, 63, 43, 0.09);
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: radial-gradient(ellipse at 82% 18%, rgba(220, 235, 222, 0.45), transparent 34%), var(--background);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #78a98b;
+      outline-offset: 4px;
+    }
+
+    .page-shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 88px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 245, 239, 0.86);
+      backdrop-filter: blur(14px);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #c8d7cb;
+      border-radius: 50%;
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 34px;
+    }
+
+    .main-nav a {
+      position: relative;
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .main-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      background: var(--accent);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--accent);
+    }
+
+    .main-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      align-items: center;
+      gap: 24px;
+      min-height: 570px;
+      padding: 88px 0 100px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: 72px;
+      right: 4%;
+      width: 330px;
+      height: 330px;
+      border: 1px solid #dfe8de;
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(227, 238, 230, 0.42), 0 0 0 72px rgba(227, 238, 230, 0.22);
+      content: "";
+    }
+
+    .hero-copy-block {
+      position: relative;
+      z-index: 1;
+      animation: rise-in 700ms both;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      min-height: 360px;
+      place-items: center;
+      animation: rise-in 850ms 120ms both;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgba(40, 108, 80, 0.18);
+      border-radius: 50%;
+      animation: orbit 34s linear infinite;
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after {
+      position: absolute;
+      border: 1px solid rgba(40, 108, 80, 0.14);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-orbit::before {
+      inset: 24px -24px;
+      transform: rotate(38deg);
+    }
+
+    .hero-orbit::after {
+      inset: -24px 24px;
+      transform: rotate(-38deg);
+    }
+
+    .hero-monogram {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 150px;
+      height: 150px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 38px;
+      background: linear-gradient(145deg, #397b5d, #1e503b);
+      box-shadow: 0 25px 65px rgba(40, 108, 80, 0.25);
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 54px;
+      letter-spacing: -0.08em;
+      transform: rotate(-8deg);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .hero-caption {
+      position: absolute;
+      right: 2%;
+      bottom: 38px;
+      padding: 13px 17px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-caption strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 26px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .location-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 24px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.58);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .location-tag::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5a9a70;
+      box-shadow: 0 0 0 4px rgba(90, 154, 112, 0.12);
+      content: "";
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      line-height: 1.02;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin-bottom: 34px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .button-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      width: fit-content;
+      padding: 14px 19px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .button-link:hover {
+      transform: translateY(-2px);
+      background: #20583f;
+    }
+
+    .button-link span {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button-link.secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text);
+    }
+
+    .button-link.secondary:hover {
+      border-color: #b7cdbb;
+      background: #fff;
+    }
+
+    .section {
+      padding: 76px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.7fr) 1.3fr;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 35px;
+    }
+
+    .section-kicker {
+      margin: 9px 0 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .about-copy {
+      max-width: 650px;
+      margin: 0 0 0 auto;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 260px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 8px 30px rgba(32, 63, 43, 0.035);
+      transition: box-shadow 220ms ease, transform 220ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-visual {
+      display: grid;
+      min-height: 250px;
+      place-items: center;
+      background: var(--accent-light);
+    }
+
+    .calculator-mark {
+      display: grid;
+      grid-template-columns: repeat(3, 38px);
+      gap: 9px;
+      padding: 18px;
+      border: 1px solid #cbd9ce;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 18px 45px rgba(40, 108, 80, 0.09);
+      transform: rotate(-5deg);
+    }
+
+    .calculator-mark span {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 6px;
+      background: #f0f3ef;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .calculator-mark span:first-child {
+      grid-column: span 3;
+      width: auto;
+      justify-items: end;
+      padding-right: 12px;
+      background: #fff;
+      font-family: var(--serif);
+      font-size: 21px;
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 42px;
+    }
+
+    .project-type {
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .project-info h3 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .project-info p:last-child {
+      max-width: 380px;
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .links-intro {
+      max-width: 560px;
+      margin: -10px 0 30px auto;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .social-card {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 13px;
+      padding: 16px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-3px);
+      border-color: #c3d6c6;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(32, 63, 43, 0.08);
+    }
+
+    .social-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      place-items: center;
+      border-radius: 6px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .social-label {
+      display: grid;
+      min-width: 0;
+      gap: 3px;
+    }
+
+    .social-label strong {
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .social-label small {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .social-arrow {
+      margin-left: auto;
+      color: #8a9a8d;
+      font-size: 16px;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .social-card:hover .social-arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px 0 32px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .site-footer p {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 700px) {
+      .page-shell {
+        width: min(100% - 36px, 520px);
+      }
+
+      .site-header {
+        min-height: 74px;
+      }
+
+      .main-nav {
+        gap: 20px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: 490px;
+        padding: 70px 0 76px;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .hero::after {
+        top: 90px;
+        right: -225px;
+        width: 300px;
+        height: 300px;
+      }
+
+      .hero-copy {
+        max-width: 400px;
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .section-kicker {
+        margin-top: 0;
+      }
+
+      .about-copy {
+        margin-left: 0;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-visual {
+        min-height: 210px;
+      }
+
+      .project-info {
+        padding: 28px;
+      }
+
+      .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .links-intro {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .page-shell {
+        width: min(100% - 28px, 520px);
+      }
+
+      .main-nav {
+        gap: 13px;
+      }
+
+      .main-nav a {
+        font-size: 12px;
+      }
+
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-8deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(-5deg);
+      }
+    }
+
+    @keyframes orbit {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Temur Djumonyazov — на главную">TD</a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#projects">Проекты</a>
+        <a href="#links">Ссылки</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="page-title">
+        <div class="hero-copy-block">
+          <p class="eyebrow">Личная страница</p>
+          <p class="location-tag">Uzbekistan · temu_ridze</p>
+          <h1 id="page-title">Temur<br>Djumonyazov</h1>
+          <p class="hero-copy">Добро пожаловать на мой сайт. Здесь собраны информация обо мне, мои проекты и ссылки на профили.</p>
+          <div class="hero-actions">
+            <a class="button-link" href="#links">Мои ссылки <span aria-hidden="true">↘</span></a>
+            <a class="button-link secondary" href="#projects">Проекты <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit"></div>
+          <div class="hero-monogram">TR</div>
+          <div class="hero-caption"><strong>Temu_ridze</strong><br>на связи онлайн</div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-heading reveal">
+          <p class="section-kicker">01 / Обо мне</p>
+          <h2 id="about-title">Приятно познакомиться.</h2>
+        </div>
+        <p class="about-copy reveal">Я Temur Djumonyazov. Это моя личная страница — место, где можно познакомиться со мной, посмотреть мои проекты и найти меня в социальных сетях.</p>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading reveal">
+          <p class="section-kicker">02 / Избранное</p>
+          <h2 id="projects-title">Проекты</h2>
+        </div>
+        <article class="project-card reveal">
+          <div class="project-visual" aria-hidden="true">
+            <div class="calculator-mark">
+              <span>24 + 18</span>
+              <span>7</span><span>8</span><span>9</span>
+              <span>4</span><span>5</span><span>6</span>
+              <span>1</span><span>2</span><span>3</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <p class="project-type">Python · Tkinter</p>
+            <h3>Калькулятор</h3>
+            <p>Настольное приложение для выполнения базовых арифметических вычислений.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="links" aria-labelledby="links-title">
+        <div class="section-heading reveal">
+          <p class="section-kicker">03 / На связи</p>
+          <h2 id="links-title">Найти меня в сети</h2>
+        </div>
+        <p class="links-intro reveal">Выбирай удобную площадку — все мои профили собраны здесь.</p>
+        <div class="social-grid">
+          <a class="social-card reveal" href="https://r2.guns.lol/c0cf79bc-300b-4bd7-a03d-696e31c3db8b.mp3" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">♫</span><span class="social-label"><strong>Музыка профиля</strong><small>Открыть аудио</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://roblox.com/users/4149645345/profile" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">RB</span><span class="social-label"><strong>Roblox</strong><small>Игровой профиль</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://x.com/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">𝕏</span><span class="social-label"><strong>X</strong><small>@temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://t.me/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">TG</span><span class="social-label"><strong>Telegram</strong><small>@temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://twitch.tv/temu_ridze_" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">TW</span><span class="social-label"><strong>Twitch</strong><small>@temu_ridze_</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://steamcommunity.com/id/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">ST</span><span class="social-label"><strong>Steam</strong><small>Игровой профиль</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://instagram.com/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">IG</span><span class="social-label"><strong>Instagram</strong><small>@temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://snapchat.com/add/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">SC</span><span class="social-label"><strong>Snapchat</strong><small>temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://tiktok.com/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">TK</span><span class="social-label"><strong>TikTok</strong><small>@temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://youtube.com/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">YT</span><span class="social-label"><strong>YouTube</strong><small>@temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://discord.gg/TSBADMzSHE" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">DC</span><span class="social-label"><strong>Discord</strong><small>Сервер Temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://kick.com/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">KK</span><span class="social-label"><strong>Kick</strong><small>@temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://patreon.com/c/Temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">PT</span><span class="social-label"><strong>Patreon</strong><small>Temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://vk.com/Temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">VK</span><span class="social-label"><strong>ВКонтакте</strong><small>Temu_ridze</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://bsky.app/profile/temuridze.bsky.social" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">BS</span><span class="social-label"><strong>Bluesky</strong><small>@temuridze.bsky.social</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+          <a class="social-card reveal" href="https://guns.lol/temu_ridze" target="_blank" rel="noopener noreferrer"><span class="social-mark" aria-hidden="true">GL</span><span class="social-label"><strong>guns.lol</strong><small>Исходный профиль</small></span><span class="social-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Temur Djumonyazov</p>
+      <p>Личная страница</p>
+    </footer>
+  </div>
+  <script>
+    const revealItems = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>
